@@ -24,35 +24,39 @@ export default function HomeClient({ meta }: { meta: DatasetMeta }) {
       <main>
         <Hero meta={meta} />
 
-        <section id="map" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-4">
-          <div className="mb-4 flex items-end justify-between">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight">Recent events</h2>
-              <p className="mt-1 text-sm text-neutral-500">
-                {meta.event_count} reported landslides on the map. Click a marker for sources.
-              </p>
-            </div>
-          </div>
-          <EventMap events={meta.events} selectedId={selectedId} onSelect={setSelectedId} />
-        </section>
-
-        <section id="feed" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-14">
-          <h2 className="text-2xl font-semibold tracking-tight">Event feed</h2>
-          <p className="mt-1 text-sm text-neutral-500">
-            Filter the sample by country, confidence, or date. Click a card for full provenance.
-          </p>
-          <div className="mt-6">
-            <EventFeed
-              events={meta.events}
-              countries={meta.countries}
-              selectedId={selectedId}
-              onSelect={setSelectedId}
-            />
-          </div>
-        </section>
-
+        <EventFeed
+          events={meta.events}
+          countries={meta.countries}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          childrenBeforeFeed={(visible) => (
+            <>
+              <section
+                id="map"
+                className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-4"
+              >
+                <div className="mb-4 flex items-end justify-between">
+                  <div>
+                    <h2 className="text-2xl font-semibold tracking-tight">
+                      Recent events
+                    </h2>
+                    <p className="mt-1 text-sm text-neutral-500">
+                      {visible.length} reported landslides on the map. Click a
+                      marker for sources.
+                    </p>
+                  </div>
+                </div>
+                <EventMap
+                  events={visible}
+                  selectedId={selectedId}
+                  onSelect={setSelectedId}
+                />
+              </section>
+            </>
+          )}
+        />
         <MethodSection />
-        <ApiDocs />
+        <ApiDocs meta={meta} />
       </main>
       <Footer />
       <EventDetail event={selected} onClose={() => setSelectedId(null)} />

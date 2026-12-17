@@ -1,13 +1,13 @@
 {
   "dataset": "hazardlens landslide sample",
   "sample": true,
-  "generated_at": "2026-10-09T03:43:24.506Z",
-  "source": "GDELT 2.0 DOC API, artlist mode (global news, default 3-month window); geocoding via Nominatim (OpenStreetMap)",
-  "extractor": "scripts/build-dataset.mjs (doc-api-slug-geocode-v1): artlist queries per landslide term, URL-slug keyword match, election/governance/risk-analysis exclusions, place-name extraction from slug, Nominatim geocoding with story-country hint (detected from slug/title, publisher country ignored for international news), date+country+grid dedupe. No article bodies fetched. See script header for limits.",
-  "event_count": 26,
+  "generated_at": "2026-12-17T21:02:22.164Z",
+  "source": "GDELT DOC API. Legacy Nominatim sample plus GeoNames town matches.",
+  "extractor": "See extraction_method on each record.",
+  "event_count": 27,
   "date_range": {
     "from": "2026-07-24",
-    "to": "2026-10-02"
+    "to": "2026-12-15"
   },
   "countries": [
     "Brazil",
@@ -21,82 +21,30 @@
   ],
   "events": [
     {
-      "id": "hl-a07f8761a955",
+      "id": "hl-207362585200",
+      "title": "Deputies search Sequim beach for missing person after landslide",
+      "date": "2026-12-15",
       "hazard_type": "landslide",
-      "title": "Floods landslides kill 56 in india and 14 in nepal",
-      "country": "Nepal",
-      "country_code": "NP",
-      "admin1": null,
-      "place_name": "Nepal",
-      "geo_level": "country",
-      "lat": 28.378,
-      "lon": 84,
-      "date": "2026-09-28",
-      "severity_note": "56 reported killed (from headline slug; unverified)",
-      "reported_killed": 56,
-      "reported_injured": null,
-      "sources": [
-        {
-          "url": "https://newsindiatimes.com/floods-landslides-kill-56-in-india-and-14-in-nepal/",
-          "publisher": "newsindiatimes.com"
-        }
-      ],
-      "extraction_method": "doc-api-slug-geocode-v1",
-      "match_tier": "slug",
-      "confidence": "low",
-      "confidence_note": "Landslide keyword in the article URL slug, but only country-level geocoding was possible. Treat location as approximate; article body not read."
-    },
-    {
-      "id": "hl-8f1199e4df1b",
-      "hazard_type": "landslide",
-      "title": "Lahaul spiti landslide kills 13 as tata sumo is crushed by falling rocks on udaipur killar road",
-      "country": "India",
-      "country_code": "IN",
-      "admin1": "Himachal Pradesh",
-      "place_name": "Spiti, Lahaul and Spiti, Himachal Pradesh",
+      "country": "United States",
+      "country_code": "US",
+      "admin1": "WA",
+      "place_name": "Sequim",
       "geo_level": "city",
-      "lat": 32.368,
-      "lon": 78.086,
-      "date": "2026-07-24",
-      "severity_note": "13 reported killed (from headline slug; unverified)",
-      "reported_killed": 13,
-      "reported_injured": null,
-      "sources": [
-        {
-          "url": "https://www.newsx.com/regionals/lahaul-spiti-landslide-kills-13-as-tata-sumo-is-crushed-by-falling-rocks-on-udaipur-killar-road-252153/",
-          "publisher": "newsx.com"
-        }
-      ],
-      "extraction_method": "doc-api-slug-geocode-v1",
-      "match_tier": "slug",
-      "confidence": "high",
-      "confidence_note": "Landslide keyword in the article URL slug; place geocoded in the story's country. Article body not read; counts unverified."
-    },
-    {
-      "id": "hl-f4f5b59f314f",
-      "hazard_type": "landslide",
-      "title": "Flash flood landslides kill 9 across keralam",
-      "country": "India",
-      "country_code": "IN",
-      "admin1": null,
-      "place_name": "India",
-      "geo_level": "country",
-      "lat": 22.351,
-      "lon": 78.668,
-      "date": "2026-09-22",
-      "severity_note": "9 reported killed (from headline slug; unverified)",
-      "reported_killed": 9,
-      "reported_injured": null,
-      "sources": [
-        {
-          "url": "https://www.hindustantimes.com/india-news/flash-flood-landslides-kill-9-across-keralam-101790018930900.html",
-          "publisher": "hindustantimes.com"
-        }
-      ],
-      "extraction_method": "doc-api-slug-geocode-v1",
-      "match_tier": "slug",
+      "lat": 48.07963,
+      "lon": -123.10234,
       "confidence": "low",
-      "confidence_note": "Landslide keyword in the article URL slug, but only country-level geocoding was possible. Treat location as approximate; article body not read."
+      "confidence_note": "Approximate town center from GeoNames. Date is first seen by GDELT. Location and incident unverified.",
+      "reported_killed": null,
+      "reported_injured": null,
+      "severity_note": null,
+      "sources": [
+        {
+          "url": "https://www.fox13seattle.com/news/sequim-missing-person-landslide",
+          "publisher": "www.fox13seattle.com"
+        }
+      ],
+      "match_tier": "headline-town",
+      "extraction_method": "doc-headline-town-v2"
     },
     {
       "id": "hl-a2c428be8517",
@@ -125,24 +73,28 @@
       "confidence_note": "Landslide keyword in the article URL slug, but only country-level geocoding was possible. Treat location as approximate; article body not read."
     },
     {
-      "id": "hl-9fc55e939351",
+      "id": "hl-270daa371b12",
       "hazard_type": "landslide",
-      "title": "Massive landslide caught on camera in uttarakhand",
-      "country": "India",
-      "country_code": "IN",
-      "admin1": "Uttarakhand",
-      "place_name": "Uttarakhand, India",
+      "title": "Dozens rescued flooding omaha mudslides close roads",
+      "country": "United States",
+      "country_code": "US",
+      "admin1": "Nebraska",
+      "place_name": "Omaha, Douglas County, Nebraska",
       "geo_level": "city",
-      "lat": 30.042,
-      "lon": 79.09,
+      "lat": 41.259,
+      "lon": -95.938,
       "date": "2026-10-01",
       "severity_note": null,
       "reported_killed": null,
       "reported_injured": null,
       "sources": [
         {
-          "url": "https://www.deccanchronicle.com/nation/massive-landslide-caught-on-camera-in-uttarakhand-1992344",
-          "publisher": "deccanchronicle.com"
+          "url": "https://www.1011now.com/2026/10/01/dozens-rescued-flooding-omaha-mudslides-close-roads/",
+          "publisher": "1011now.com"
+        },
+        {
+          "url": "https://www.wowt.com/2026/10/01/flooding-mudslides-close-major-roads-omaha-metro-morning-commute/",
+          "publisher": "wowt.com"
         }
       ],
       "extraction_method": "doc-api-slug-geocode-v1",
@@ -207,28 +159,24 @@
       "confidence_note": "Landslide keyword in the article URL slug, but only country-level geocoding was possible. Treat location as approximate; article body not read."
     },
     {
-      "id": "hl-270daa371b12",
+      "id": "hl-9fc55e939351",
       "hazard_type": "landslide",
-      "title": "Dozens rescued flooding omaha mudslides close roads",
-      "country": "United States",
-      "country_code": "US",
-      "admin1": "Nebraska",
-      "place_name": "Omaha, Douglas County, Nebraska",
+      "title": "Massive landslide caught on camera in uttarakhand",
+      "country": "India",
+      "country_code": "IN",
+      "admin1": "Uttarakhand",
+      "place_name": "Uttarakhand, India",
       "geo_level": "city",
-      "lat": 41.259,
-      "lon": -95.938,
+      "lat": 30.042,
+      "lon": 79.09,
       "date": "2026-10-01",
       "severity_note": null,
       "reported_killed": null,
       "reported_injured": null,
       "sources": [
         {
-          "url": "https://www.1011now.com/2026/10/01/dozens-rescued-flooding-omaha-mudslides-close-roads/",
-          "publisher": "1011now.com"
-        },
-        {
-          "url": "https://www.wowt.com/2026/10/01/flooding-mudslides-close-major-roads-omaha-metro-morning-commute/",
-          "publisher": "wowt.com"
+          "url": "https://www.deccanchronicle.com/nation/massive-landslide-caught-on-camera-in-uttarakhand-1992344",
+          "publisher": "deccanchronicle.com"
         }
       ],
       "extraction_method": "doc-api-slug-geocode-v1",
@@ -313,6 +261,32 @@
       "match_tier": "slug",
       "confidence": "high",
       "confidence_note": "Landslide keyword in the article URL slug; place geocoded in the story's country. Article body not read; counts unverified."
+    },
+    {
+      "id": "hl-a07f8761a955",
+      "hazard_type": "landslide",
+      "title": "Floods landslides kill 56 in india and 14 in nepal",
+      "country": "Nepal",
+      "country_code": "NP",
+      "admin1": null,
+      "place_name": "Nepal",
+      "geo_level": "country",
+      "lat": 28.378,
+      "lon": 84,
+      "date": "2026-09-28",
+      "severity_note": "56 reported killed (from headline slug; unverified)",
+      "reported_killed": 56,
+      "reported_injured": null,
+      "sources": [
+        {
+          "url": "https://newsindiatimes.com/floods-landslides-kill-56-in-india-and-14-in-nepal/",
+          "publisher": "newsindiatimes.com"
+        }
+      ],
+      "extraction_method": "doc-api-slug-geocode-v1",
+      "match_tier": "slug",
+      "confidence": "low",
+      "confidence_note": "Landslide keyword in the article URL slug, but only country-level geocoding was possible. Treat location as approximate; article body not read."
     },
     {
       "id": "hl-c682e3d2e050",
@@ -421,6 +395,32 @@
       "match_tier": "slug",
       "confidence": "medium",
       "confidence_note": "Landslide keyword in the article URL slug; place geocoded in the story's country. Article body not read; counts unverified."
+    },
+    {
+      "id": "hl-f4f5b59f314f",
+      "hazard_type": "landslide",
+      "title": "Flash flood landslides kill 9 across keralam",
+      "country": "India",
+      "country_code": "IN",
+      "admin1": null,
+      "place_name": "India",
+      "geo_level": "country",
+      "lat": 22.351,
+      "lon": 78.668,
+      "date": "2026-09-22",
+      "severity_note": "9 reported killed (from headline slug; unverified)",
+      "reported_killed": 9,
+      "reported_injured": null,
+      "sources": [
+        {
+          "url": "https://www.hindustantimes.com/india-news/flash-flood-landslides-kill-9-across-keralam-101790018930900.html",
+          "publisher": "hindustantimes.com"
+        }
+      ],
+      "extraction_method": "doc-api-slug-geocode-v1",
+      "match_tier": "slug",
+      "confidence": "low",
+      "confidence_note": "Landslide keyword in the article URL slug, but only country-level geocoding was possible. Treat location as approximate; article body not read."
     },
     {
       "id": "hl-24a6b2f69c9f",
@@ -543,6 +543,32 @@
       "confidence_note": "Landslide keyword in the article URL slug, but only country-level geocoding was possible. Treat location as approximate; article body not read."
     },
     {
+      "id": "hl-1353d7614a5b",
+      "hazard_type": "landslide",
+      "title": "Chinese national rescued in nepal mudslide as search continues",
+      "country": "Nepal",
+      "country_code": "NP",
+      "admin1": null,
+      "place_name": "Nepal",
+      "geo_level": "country",
+      "lat": 28.378,
+      "lon": 84,
+      "date": "2026-09-09",
+      "severity_note": null,
+      "reported_killed": null,
+      "reported_injured": null,
+      "sources": [
+        {
+          "url": "http://www.nepalnational.com/news/279290731/chinese-national-rescued-in-nepal-mudslide-as-search-continues",
+          "publisher": "nepalnational.com"
+        }
+      ],
+      "extraction_method": "doc-api-slug-geocode-v1",
+      "match_tier": "slug",
+      "confidence": "low",
+      "confidence_note": "Landslide keyword in the article URL slug, but only country-level geocoding was possible. Treat location as approximate; article body not read."
+    },
+    {
       "id": "hl-67d9cd99ef9e",
       "hazard_type": "landslide",
       "title": "Temporali e trombe daria nel Nord Italia | bloccata la linea Brennero - Bolzano per una frana Scoperchiata piscina a Tre",
@@ -587,32 +613,6 @@
         {
           "url": "https://theshillongtimes.com/2026/09/09/12-confirmed-dead-as-mudslide-hits-village-in-east-chinas-jiangxi/",
           "publisher": "theshillongtimes.com"
-        }
-      ],
-      "extraction_method": "doc-api-slug-geocode-v1",
-      "match_tier": "slug",
-      "confidence": "low",
-      "confidence_note": "Landslide keyword in the article URL slug, but only country-level geocoding was possible. Treat location as approximate; article body not read."
-    },
-    {
-      "id": "hl-1353d7614a5b",
-      "hazard_type": "landslide",
-      "title": "Chinese national rescued in nepal mudslide as search continues",
-      "country": "Nepal",
-      "country_code": "NP",
-      "admin1": null,
-      "place_name": "Nepal",
-      "geo_level": "country",
-      "lat": 28.378,
-      "lon": 84,
-      "date": "2026-09-09",
-      "severity_note": null,
-      "reported_killed": null,
-      "reported_injured": null,
-      "sources": [
-        {
-          "url": "http://www.nepalnational.com/news/279290731/chinese-national-rescued-in-nepal-mudslide-as-search-continues",
-          "publisher": "nepalnational.com"
         }
       ],
       "extraction_method": "doc-api-slug-geocode-v1",
@@ -717,6 +717,32 @@
         {
           "url": "https://www.durangoherald.com/articles/news/rockslide-closes-red-mountain-pass-on-friday-night/",
           "publisher": "durangoherald.com"
+        }
+      ],
+      "extraction_method": "doc-api-slug-geocode-v1",
+      "match_tier": "slug",
+      "confidence": "high",
+      "confidence_note": "Landslide keyword in the article URL slug; place geocoded in the story's country. Article body not read; counts unverified."
+    },
+    {
+      "id": "hl-8f1199e4df1b",
+      "hazard_type": "landslide",
+      "title": "Lahaul spiti landslide kills 13 as tata sumo is crushed by falling rocks on udaipur killar road",
+      "country": "India",
+      "country_code": "IN",
+      "admin1": "Himachal Pradesh",
+      "place_name": "Spiti, Lahaul and Spiti, Himachal Pradesh",
+      "geo_level": "city",
+      "lat": 32.368,
+      "lon": 78.086,
+      "date": "2026-07-24",
+      "severity_note": "13 reported killed (from headline slug; unverified)",
+      "reported_killed": 13,
+      "reported_injured": null,
+      "sources": [
+        {
+          "url": "https://www.newsx.com/regionals/lahaul-spiti-landslide-kills-13-as-tata-sumo-is-crushed-by-falling-rocks-on-udaipur-killar-road-252153/",
+          "publisher": "newsx.com"
         }
       ],
       "extraction_method": "doc-api-slug-geocode-v1",

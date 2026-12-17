@@ -6,7 +6,7 @@ export default function Footer() {
           <div>
             <p className="text-sm font-semibold">hazardlens</p>
             <p className="mt-1 max-w-md text-sm leading-relaxed text-neutral-500">
-              News-derived hazard event data. Source: GDELT 2.0 GKG.
+              News-derived hazard event data. Source: GDELT DOC API.
               Sample dataset; extraction limits documented in the method section.
             </p>
           </div>

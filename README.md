@@ -13,7 +13,7 @@ This project ships a **sample dataset, not a census**. Coverage follows news cov
 ## What is here
 
 - `scripts/build-dataset.mjs`: the extraction pipeline. Queries the GDELT 2.0 DOC API (artlist mode) per landslide term, keeps articles whose URL slug contains a landslide keyword, drops election metaphors and opinion pieces, geocodes a place name per article via Nominatim (OpenStreetMap) with the story's country as hint, validates against country agreement, dedupes to events.
-- `data/events-sample.json`: the sample dataset (26 events, 8 countries, 2026-07-24 to 2026-10-02, generated 2026-10-09). Regenerate with `npm run build:dataset`.
+- `data/events-sample.json`: the sample dataset (see generated_at and date_range). Update with `npm run refresh`.
 - `app/api/v1/events`: filterable REST API (`hazard`, `country`, `since`, `until`, `confidence`, `limit`, `offset`). Every response carries `sample: true`.
 - `app/api/openapi.json`: OpenAPI 3.1 contract.
 - The UI: world map of events, filterable feed, per-event detail with source links, method documentation, API docs.
@@ -61,3 +61,11 @@ No environment variables. No API keys. The app ships the sample dataset as JSON 
 ## License
 
 Code: MIT. GDELT data: per GDELT terms of use. Basemap &copy; OpenStreetMap contributors.
+
+## Incremental updates
+
+Use Node 22 and npm ci. Run npm test, npm run refresh, npm run build, then restart the application. The original build:dataset command replaces history and is only for recreating the legacy sample.
+
+The proposed GitHub Actions job runs every six hours on the default branch. It requires repository write access and a deployment integration that builds new commits. Check Actions logs and compare generated_at and the newest event ID in the public API after deployment. A successful build alone cannot verify that integration.
+
+The newest 100 GDELT DOC results are screened for explicit landslide or mudslide headlines from the last seven days and unique single-word town names in both URL and headline. Town centers come from [GeoNames](https://www.geonames.org/) via cities.json ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Coverage is sparse. Distinct incidents in the same town on the same day can merge. Follow-ups on different days may be counted separately. The newest 500 records are retained. No recent matches, malformed responses and network errors fail the job without replacing the snapshot. Duplicate-only runs leave generated_at unchanged. A stale flag means the snapshot is over 48 hours old. This is a research sample, unsuitable for emergency alerts.

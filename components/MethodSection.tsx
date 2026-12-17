@@ -1,7 +1,7 @@
 const STEPS = [
   {
     n: "01",
-    title: "GDELT watches the news",
+    title: "Original sample · GDELT",
     body: "GDELT 2.0 monitors global news in 65+ languages and updates every 15 minutes. hazardlens queries its DOC API in artlist mode, one query per landslide term across 6 languages, paced to respect rate limits.",
   },
   {
@@ -22,6 +22,7 @@ const STEPS = [
 ];
 
 const LIMITS = [
+  "Updates use doc-headline-town-v2. The headline must mention a landslide or mudslide and share a unique town name with the URL. GeoNames via cities.json (CC BY 4.0) supplies approximate centers. Reports from the same day and town are grouped. This conservative rule misses many reports.",
   "No article body is fetched or read. Matching is keyword-level on URL slugs, so a follow-up report can look like a new event.",
   "Place names come from slugs, not article text. Geocoding can pin the wrong town; country-level events are approximate by definition.",
   "Casualty counts are parsed from headline slugs and are unverified. Treat them as leads.",

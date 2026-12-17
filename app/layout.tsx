@@ -3,9 +3,9 @@ import "./globals.css";
 import { PosthogProvider } from "../components/PosthogProvider";
 
 const SITE_URL = "https://hazards.nshipyard.com";
-const OG_TITLE = "hazardlens: 26 landslide events extracted from global news";
+const OG_TITLE = "hazardlens: landslide events extracted from global news";
 const OG_DESCRIPTION =
-  "A structured, queryable open dataset of 26 reported landslide events across 8 countries (Jul 24 to Oct 2, 2026), extracted from GDELT 2.0 news. Map, feed, and REST API, with the source article on every record.";
+  "A structured, queryable open dataset of reported landslides worldwide, extracted from GDELT 2.0 news. Map, feed, and REST API, with the source article on every record.";
 
 export const metadata: Metadata = {
   title: OG_TITLE,

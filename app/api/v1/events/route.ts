@@ -9,20 +9,39 @@ import { filterEvents, loadDataset } from "@/lib/events";
  */
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams;
-  const limitRaw = parseInt(q.get("limit") ?? "20", 10);
-  const offsetRaw = parseInt(q.get("offset") ?? "0", 10);
-  const limit = Math.min(Math.max(isFinite(limitRaw) ? limitRaw : 20, 1), 100);
-  const offset = Math.max(isFinite(offsetRaw) ? offsetRaw : 0, 0);
-
+  const bad = (error: string) => Response.json({ error }, { status: 400 });
+  const limit = Number(q.get("limit") ?? 20);
+  const offset = Number(q.get("offset") ?? 0);
+  for (const key of q.keys()) {
+    if (q.getAll(key).length > 1) return bad("Duplicate parameter " + key);
+  }
+  if (
+    !/^\d+$/.test(q.get("limit") ?? "20") ||
+    limit < 1 ||
+    limit > 100 ||
+    !/^\d+$/.test(q.get("offset") ?? "0") ||
+    !Number.isSafeInteger(offset)
+  )
+    return bad(
+      "Use an integer limit from 1 to 100 and a nonnegative integer offset",
+    );
   const since = q.get("since");
   const until = q.get("until");
-  const dateRe = /^\d{4}-\d{2}-\d{2}$/;
-  if (since && !dateRe.test(since)) {
-    return Response.json({ error: "since must be YYYY-MM-DD" }, { status: 400 });
+  for (const date of [since, until]) {
+    if (date === null) continue;
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      !Number.isFinite(Date.parse(date)) ||
+      new Date(date).toISOString().slice(0, 10) !== date
+    )
+      return bad("Use a valid YYYY-MM-DD date");
   }
-  if (until && !dateRe.test(until)) {
-    return Response.json({ error: "until must be YYYY-MM-DD" }, { status: 400 });
-  }
+  if (since && until && since > until)
+    return bad("since must precede or equal until");
+  if (!["high", "medium", "low"].includes(q.get("confidence") ?? "low"))
+    return bad("Invalid confidence");
+  if (q.has("hazard") && q.get("hazard") !== "landslide")
+    return bad("Only landslide is supported");
 
   const ds = loadDataset();
   const { events, total } = filterEvents({
@@ -38,8 +57,9 @@ export async function GET(req: NextRequest) {
   return Response.json({
     sample: true,
     sample_note:
-      "This endpoint serves a fixed sample dataset extracted from GDELT 2.0 GKG. It is not a live feed and is not a census of landslide events. See /api/openapi.json and the method section on the site.",
+      "This endpoint serves a versioned sample dataset extracted from GDELT DOC API. It is not a live feed and is not a census of landslide events. See /api/openapi.json and the method section on the site.",
     generated_at: ds.generated_at,
+    stale: Date.now() - Date.parse(ds.generated_at) > 48 * 3600000,
     total,
     limit,
     offset,

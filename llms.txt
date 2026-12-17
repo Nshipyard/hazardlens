@@ -1,6 +1,6 @@
 # hazardlens
 
-News-derived hazard event data. hazardlens turns global news into a structured, queryable open dataset of landslide events, extracted from GDELT 2.0 GKG: where, when, how bad, and the article it came from.
+News-derived hazard event data. hazardlens turns global news into a structured, queryable open dataset of landslide events, extracted from GDELT DOC API: where, when, how bad, and the article it came from.
 
 ## What it is
 

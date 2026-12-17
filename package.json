@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "leaflet": "^1.9.4",
-    "next": "16.4.0",
+    "next": "16.4.6",
     "posthog-js": "^1.438.7",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -14,11 +14,13 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cities.json": "^1.1.67",
     "eslint": "^9",
     "eslint-config-next": "16.4.0",
     "playwright": "^1.49.0",
     "tailwindcss": "^4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "world-countries": "^5.1.0"
   },
   "name": "hazardlens",
   "private": true,
@@ -27,7 +29,9 @@
     "build:dataset": "node scripts/build-dataset.mjs --max-events 150",
     "dev": "next dev",
     "lint": "eslint",
-    "start": "next start"
+    "start": "next start",
+    "test": "node --test scripts/refresh.test.mjs",
+    "refresh": "node scripts/refresh.mjs"
   },
   "version": "0.1.0"
 }

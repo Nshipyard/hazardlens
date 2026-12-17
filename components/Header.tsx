@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#ececec] bg-white/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex min-h-16 flex-wrap max-w-6xl items-center justify-between px-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 grid-cols-2 gap-[3px]" aria-hidden="true">
             <span className="rounded-[3px] bg-[#2563eb]" />
@@ -14,10 +14,10 @@ export default function Header() {
           <span className="text-lg font-semibold tracking-tight">hazardlens</span>
         </Link>
         <nav className="flex items-center gap-1 text-sm font-medium text-neutral-600">
-          <Link href="#map" className="hidden rounded-lg px-3 py-2 transition-colors hover:bg-neutral-100 hover:text-neutral-900 sm:block">
+          <Link href="#map" className="rounded-lg px-1 sm:px-3 py-2 transition-colors hover:bg-neutral-100 hover:text-neutral-900 sm:block">
             Map
           </Link>
-          <Link href="#feed" className="hidden rounded-lg px-3 py-2 transition-colors hover:bg-neutral-100 hover:text-neutral-900 sm:block">
+          <Link href="#feed" className="rounded-lg px-1 sm:px-3 py-2 transition-colors hover:bg-neutral-100 hover:text-neutral-900 sm:block">
             Feed
           </Link>
           <Link href="#method" className="hidden rounded-lg px-3 py-2 transition-colors hover:bg-neutral-100 hover:text-neutral-900 sm:block">

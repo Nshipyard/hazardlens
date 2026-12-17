@@ -1,7 +1,8 @@
+import Freshness from "./Freshness";
 import type { DatasetMeta } from "@/lib/events";
 
 function shortDate(iso: string): string {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
 
 export default function Hero({ meta }: { meta: DatasetMeta }) {
@@ -24,19 +25,19 @@ export default function Hero({ meta }: { meta: DatasetMeta }) {
         into structured, mappable data: where, when, how bad, and the article
         it came from. Floods got this treatment years ago. Landslides did not.
       </p>
-      <dl className="mt-8 grid max-w-2xl grid-cols-3 gap-4">
+      <dl className="mt-8 grid max-w-2xl grid-cols-2 sm:grid-cols-3 gap-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-[10px] border border-[#ececec] bg-white px-4 py-4">
+          <div key={s.label} className="last:col-span-full sm:last:col-span-1 rounded-[10px] border border-[#ececec] bg-white px-4 py-4">
             <dt className="order-2 mt-1 text-xs text-neutral-500">{s.label}</dt>
             <dd className="order-1 text-2xl font-semibold tracking-tight text-[#2563eb]">{s.n}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-4 max-w-2xl text-xs leading-relaxed text-neutral-400">
-        Source: GDELT 2.0 GKG (global news, updated every 15 minutes). Extracted
-        {meta.generated_at ? ` ${new Date(meta.generated_at).toISOString().slice(0, 10)}` : ""} with the
-        documented doc-api-slug-geocode-v1 extractor. Every event carries its provenance.
+      <p className="mt-4 max-w-2xl text-xs leading-relaxed text-neutral-600">
+        GDELT DOC API · Snapshot built {meta.generated_at.slice(0, 10)} UTC.
+        Dates show news coverage. Locations are estimates. Check local alerts for current conditions.
       </p>
+      <Freshness generated={meta.generated_at} />
     </section>
   );
 }
