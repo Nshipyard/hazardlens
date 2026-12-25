@@ -1,13 +1,13 @@
 {
   "dataset": "hazardlens landslide sample",
   "sample": true,
-  "generated_at": "2026-12-17T21:02:22.164Z",
+  "generated_at": "2026-12-25T18:52:30.591Z",
   "source": "GDELT DOC API. Legacy Nominatim sample plus GeoNames town matches.",
   "extractor": "See extraction_method on each record.",
-  "event_count": 27,
+  "event_count": 28,
   "date_range": {
     "from": "2026-07-24",
-    "to": "2026-12-15"
+    "to": "2026-12-25"
   },
   "countries": [
     "Brazil",
@@ -16,10 +16,37 @@
     "Italy",
     "Japan",
     "Nepal",
+    "Sri Lanka",
     "Thailand",
     "United States"
   ],
   "events": [
+    {
+      "id": "hl-cbfde7ea29a3",
+      "title": "NBRI Issues Amber Landslide Alerts for Six Divisions in Kandy and Nuwara Eliya Districts",
+      "date": "2026-12-25",
+      "hazard_type": "landslide",
+      "country": "Sri Lanka",
+      "country_code": "LK",
+      "admin1": "29",
+      "place_name": "Kandy",
+      "geo_level": "city",
+      "lat": 7.2906,
+      "lon": 80.6336,
+      "confidence": "low",
+      "confidence_note": "Approximate town center from GeoNames. Date is first seen by GDELT. Location and incident unverified.",
+      "reported_killed": null,
+      "reported_injured": null,
+      "severity_note": null,
+      "sources": [
+        {
+          "url": "https://www.lankanewspapers.com/2026/12/25/nbri-issues-amber-landslide-alerts-for-six-divisions-in-kandy-and-nuwara-eliya-districts",
+          "publisher": "www.lankanewspapers.com"
+        }
+      ],
+      "match_tier": "headline-town",
+      "extraction_method": "doc-headline-town-v2"
+    },
     {
       "id": "hl-207362585200",
       "title": "Deputies search Sequim beach for missing person after landslide",
